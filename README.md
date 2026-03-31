@@ -50,4 +50,4 @@ go run .
 # or
 docker run -p 8080:8080 REGION-docker.pkg.dev/PROJECT_ID/REPO/IMAGE_NAME:latest
 ```
-BUMP 1
+BUMP 2
