@@ -4,10 +4,33 @@ Hello World Service used for testing a proxy. Built with Go and Gin, designed to
 
 ## Endpoints
 
-| Method | Path      | Description          |
-|--------|-----------|----------------------|
-| GET    | `/`       | Returns `{"message":"Hello, World!"}` |
-| GET    | `/health` | Returns `{"status":"ok"}` |
+| Method | Path                        | Description |
+|--------|-----------------------------|-------------|
+| GET    | `/`                         | Returns `{"message":"Hello, World!"}` |
+| GET    | `/test`                     | Returns test payload including path and query params |
+| GET    | `/test/:segment1`           | Returns test payload for a two-segment path and query params |
+| GET    | `/test/:segment1/:segment2` | Returns test payload for a three-segment path and query params |
+| GET    | `/health`                   | Returns `{"status":"ok"}` |
+
+Example:
+
+```bash
+curl "http://localhost:8080/test/waffle/syrup?flavor=maple&size=large"
+```
+
+Example response:
+
+```json
+{
+  "message": "Hello, World from test!",
+  "path": "/test/waffle/syrup",
+  "pathSegments": ["test", "waffle", "syrup"],
+  "queryParams": {
+    "flavor": ["maple"],
+    "size": ["large"]
+  }
+}
+```
 
 ## Build and Push (manual)
 
